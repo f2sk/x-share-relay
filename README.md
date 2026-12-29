@@ -1,0 +1,34 @@
+# Xへ中継（x-share-relay）
+
+YouTubeの共有を受け取り、X（Twitter）の投稿画面へ「動画タイトル URL」の形で渡し直すAndroidアプリです。画面はなく、共有先として選ぶだけで動きます。
+
+## 作った理由
+
+YouTubeの共有シートの最初の列から「X」を選ぶと、投稿画面が開かずタイムラインが表示されることがあります（2026-12-29、Pixel 10 / Android 17、X 12.54.3、YouTube 21.51.370で確認）。また、投稿画面が開いた場合も、動画タイトルは入りません。
+
+## 使い方
+
+1. YouTubeの「共有」→ 列の右端の「その他」
+2. Android標準の共有画面で「Xへ中継」を選ぶ
+
+## 渡す文字列
+
+| 受け取るURL | Xに渡すURL |
+|---|---|
+| `youtube.com/watch?v=ID&si=...` | `https://youtu.be/ID` |
+| `youtu.be/ID?si=...&t=7` | `https://youtu.be/ID?t=7` |
+| `youtube.com/live/ID?si=...` | `https://youtu.be/ID` |
+| `youtube.com/shorts/ID?si=...` | `https://youtube.com/shorts/ID` |
+
+共有元の追跡用パラメータ `si` を外し、開始位置 `t` などは残します。アプリ自体は通信せず、権限も使いません。
+
+## ビルド
+
+JDK 17以上とAndroid SDKが必要です（Android 8.0以降で動作する設定）。
+
+```
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+X、YouTubeの公式とは関係のない個人制作のアプリです。
