@@ -6,3 +6,6 @@ local.properties
 keystore.properties
 *.jks
 *.apk
+
+# X投稿用の動画（リポジトリには入れない）
+docs/demo.mp4

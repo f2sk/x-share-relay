@@ -3,7 +3,7 @@
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_app"
-        android:label="Xへ中継">
+        android:label="Xに渡す">
         <!-- 画面を持たず、受け取った共有をXへ渡してすぐ終了する -->
         <activity
             android:name=".RelayActivity"
