@@ -31,6 +31,8 @@ PCにつないでいる場合は、次のコマンドでも削除できます。
 adb uninstall com.f2sk.xrelay
 ```
 
+仕事用プロファイルがある端末では、「仕事用」側にも残っていないか確認してください。片方に署名の違う版が残っていると、新しいAPKを入れられません。上のadbコマンドは両方から削除します。
+
 アプリは設定やデータを保存しないので、削除で失われるものはありません。
 
 ## 渡す文字列
@@ -50,8 +52,10 @@ JDK 17以上とAndroid SDKが必要です（Android 8.0以降で動作する設�
 
 ```
 ./gradlew assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r --user 0 app/build/outputs/apk/debug/app-debug.apk
 ```
+
+`--user 0` を付けないと、仕事用プロファイル（Islandなど）にも入ります。
 
 自分でビルドしたものは署名が違うため、Releases版に上書きできません。入れ替えるときは先にアンインストールしてください。
 
