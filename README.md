@@ -6,6 +6,13 @@ YouTubeの共有を受け取り、X（Twitter）の投稿画面へ「動画タ�
 
 YouTubeの共有シートの最初の列から「X」を選ぶと、投稿画面が開かずタイムラインが表示されることがあります（2026-12-29、Pixel 10 / Android 17、X 12.54.3、YouTube 21.51.370で確認）。また、投稿画面が開いた場合も、動画タイトルは入りません。
 
+## インストール
+
+1. スマホで[Releases](https://github.com/f2sk/x-share-relay/releases/latest)を開き、APKをダウンロードする
+2. ブラウザからのインストール（提供元不明のアプリ）を許可して、APKを開く
+
+起動画面がないので、アプリ一覧（ドロワー）には出ません。アンインストールは「設定」→「アプリ」→「Xへ中継」から行います。
+
 ## 使い方
 
 1. YouTubeの「共有」→ 列の右端の「その他」
@@ -30,5 +37,7 @@ JDK 17以上とAndroid SDKが必要です（Android 8.0以降で動作する設�
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+
+自分でビルドしたものは署名が違うため、Releases版に上書きできません。入れ替えるときは先にアンインストールしてください。
 
 X、YouTubeの公式とは関係のない個人制作のアプリです。
